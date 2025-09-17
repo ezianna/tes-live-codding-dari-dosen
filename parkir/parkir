@@ -1,0 +1,36 @@
+tarif = {
+    "motor": 2000,
+    "mobil": 5000
+}
+
+print("=== SISTEM PARKIR ===")
+jenis = input("Jenis kendaraan (motor/mobil): ").lower()
+jam_masuk = int(input("Jam masuk (0-23): "))
+menit_masuk = int(input("Menit masuk (0-59): "))
+jam_keluar = int(input("Jam keluar (0-23): "))
+menit_keluar = int(input("Menit keluar (0-59): "))
+
+total_masuk = jam_masuk * 60 + menit_masuk
+total_keluar = jam_keluar * 60 + menit_keluar
+
+durasi_menit = total_keluar - total_masuk
+if durasi_menit <= 0:
+    durasi_menit = 1  
+
+lama_jam = durasi_menit // 60
+sisa_menit = durasi_menit % 60
+
+jam_dibayar = lama_jam + (1 if sisa_menit > 0 else 0)
+
+if jenis in tarif:
+    total = jam_dibayar * tarif[jenis]
+
+    print("\n=== STRUK PARKIR ===")
+    print(f"Jenis Kendaraan : {jenis.capitalize()}")
+    print(f"Jam Masuk       : {jam_masuk:02d}:{menit_masuk:02d}")
+    print(f"Jam Keluar      : {jam_keluar:02d}:{menit_keluar:02d}")
+    print(f"Lama Parkir     : {lama_jam} jam {sisa_menit} menit")
+    print(f"Total Dibayar   : {jam_dibayar} jam")
+    print(f"Total Bayar     : Rp{total}")
+else:
+    print("Jenis kendaraan tidak valid.")
